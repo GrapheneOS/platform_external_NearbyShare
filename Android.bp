@@ -1,0 +1,8 @@
+android_app_import {
+    name: "NearbyShare",
+    product_specific: true,
+
+    apk: "prebuilt/app-release.apk",
+    package_name: "app.grapheneos.nearbyshare",
+    preprocessed: true,
+}
