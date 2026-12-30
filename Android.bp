@@ -2,7 +2,33 @@ android_app_import {
     name: "NearbyShare",
     product_specific: true,
 
-    apk: "prebuilt/app-release.apk",
+    apk: "prebuilt/base.apk",
     package_name: "app.grapheneos.nearbyshare",
     preprocessed: true,
+
+    required: ["NearbyShareAbi"],
+}
+
+// Native libraries, installed next to the base APK.
+android_app_import {
+    name: "NearbyShareAbi",
+    product_specific: true,
+    relative_install_path: "NearbyShare",
+    install_path_skip_module_dir: true,
+
+    arch: {
+        arm64: {
+            apk: "prebuilt/split_config.arm64_v8a.apk",
+        },
+        x86_64: {
+            apk: "prebuilt/split_config.x86_64.apk",
+        },
+    },
+    package_name: "app.grapheneos.nearbyshare",
+    preprocessed: true,
+
+    dex_preopt: {
+        // no code
+        enabled: false,
+    },
 }
